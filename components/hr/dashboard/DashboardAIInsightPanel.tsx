@@ -1,0 +1,122 @@
+"use client";
+
+import { useMemo } from "react";
+import { m as motion } from "framer-motion";
+import { Brain, Target, Clock, Star } from "lucide-react";
+import { generateInsights } from "@/lib/helpers/hr/dashboard";
+import { CandidateUI } from "@/types/hr/dashboard";
+
+const ICON_MAP = {
+  Target,
+  Clock,
+  Star,
+  Brain,
+};
+
+interface AIInsightPanelProps {
+  candidates: CandidateUI[];
+}
+
+export function AIInsightPanel({ candidates }: AIInsightPanelProps) {
+  const insights = useMemo(() => generateInsights(candidates), [candidates]);
+
+  const total = candidates.length;
+  const topScore = candidates.length
+    ? Math.max(...candidates.map((c) => c.resumeScore))
+    : 0;
+  const avgScore = total
+    ? Math.round(candidates.reduce((a, c) => a + c.resumeScore, 0) / total)
+    : 0;
+  const shortlisted = candidates.filter(
+    (c) => c.status === "shortlisted",
+  ).length;
+  const convRate = total ? Math.round((shortlisted / total) * 100) : 0;
+
+  if (candidates.length === 0) return null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-canvas border border-rule rounded-[24px] p-5 mb-5 relative overflow-hidden">
+      {/* Ambient glow */}
+      <div
+        className="absolute top-0 right-0 w-48 h-48 rounded-full pointer-events-none"
+        style={{
+          background:
+            "none",
+          transform: "translate(30%,-30%)",
+        }}
+      />
+
+      <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-[8px] bg-violet/15 border border-rule flex items-center justify-center flex-shrink-0">
+            <Brain size={15} className="text-violet" />
+          </div>
+          <div>
+            <div className="font-black text-[0.85rem] text-ink">
+              AI Talent Intelligence
+            </div>
+            <div className="text-[0.65rem] text-violet/60 mt-[1px]">
+              Powered by resume analysis & job matching
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {[
+            { label: "Top Score", val: topScore, color: "var(--c-pri)" },
+            { label: "Avg Score", val: avgScore, color: "var(--c-info)" },
+            { label: "Conv. Rate", val: `${convRate}%`, color: "var(--c-amber)" },
+          ].map((m) => (
+            <div
+              key={m.label}
+              className="text-center px-3 py-[6px] rounded-[10px] bg-ink/[0.03] border border-ink/[0.06]">
+              <div
+                className="text-[0.95rem] font-black"
+                style={{ color: m.color }}>
+                {m.val}
+              </div>
+              <div className="text-[0.58rem] text-nav mt-[1px]">
+                {m.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {insights.length > 0 && (
+        <div
+          className="grid gap-3"
+          style={{
+            gridTemplateColumns: `repeat(${insights.length},minmax(0,1fr))`,
+          }}>
+          {insights.map((ins, i) => {
+            const InsIcon =
+              ICON_MAP[ins.iconName as keyof typeof ICON_MAP] ?? Target;
+            return (
+              <div
+                key={i}
+                className="rounded-[12px] p-3 flex gap-3 items-start"
+                style={{
+                  background: ins.bg,
+                  border: `1px solid ${ins.border}`,
+                }}>
+                <InsIcon
+                  size={14}
+                  style={{ color: ins.color, flexShrink: 0, marginTop: 1 }}
+                />
+                <p
+                  className="text-[0.72rem] leading-relaxed m-0"
+                  style={{ color: ins.color }}>
+                  {ins.text}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </motion.div>
+  );
+}

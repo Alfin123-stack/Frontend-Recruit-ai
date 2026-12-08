@@ -1,0 +1,132 @@
+import { Globe, Clock, Heart, ExternalLink, User, Tag } from "lucide-react";
+import { DevToArticle } from "@/types/main/blogs";
+import { BlogFadeIn } from "./BlogFadeIn";
+
+interface DevToCardProps {
+  article: DevToArticle;
+  index: number;
+}
+
+export function DevToCard({ article, index }: DevToCardProps) {
+  const cleanDesc = article.description
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .trim()
+    .slice(0, 130);
+
+  const formattedDate = article.pubDate
+    ? new Date(article.pubDate).toLocaleDateString("en-US", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
+    : "";
+
+  const authorName = article.author || article.source.replace("dev.to — ", "");
+  const visibleTags = (article.tags || []).slice(0, 3);
+
+  return (
+    <BlogFadeIn delay={index * 0.05}>
+      <a
+        href={article.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="no-underline block h-full">
+        <article className="h-full bg-canvas border border-rule rounded-[24px] overflow-hidden flex flex-col transition-all duration-300 hover:border-violet/25 hover:-translate-y-[3px] hover:shadow-[0px_20px_40px_0px_rgba(0,0,0,0.1)] group cursor-pointer">
+          {article.thumbnail ? (
+            <div className="relative h-[140px] overflow-hidden bg-soft flex-shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={article.thumbnail}
+                alt={article.title}
+                className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-canvas via-transparent to-transparent" />
+              <div className="absolute top-3 left-3">
+                <span className="inline-flex items-center gap-1 bg-surface/90 backdrop-blur-sm border border-rule text-violet px-2 py-[3px] rounded-full text-[0.58rem] font-bold tracking-[0.08em] uppercase">
+                  <Globe size={7} /> dev.to
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div className="h-[6px] bg-soft flex-shrink-0" />
+          )}
+
+          <div className="flex flex-col gap-3 p-5 flex-1">
+            <div className="flex items-center gap-2">
+              {article.authorImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={article.authorImage}
+                  alt={authorName}
+                  className="w-5 h-5 rounded-full object-cover ring-1 ring-violet/20"
+                />
+              ) : (
+                <div className="w-5 h-5 rounded-full bg-violet/10 border border-rule flex items-center justify-center">
+                  <User size={10} className="text-violet/60" />
+                </div>
+              )}
+              <span className="text-[0.68rem] text-nav font-medium truncate max-w-[160px]">
+                {authorName}
+              </span>
+              {!article.thumbnail && (
+                <span className="ml-auto inline-flex items-center gap-1 bg-soft border border-rule text-violet/70 px-[7px] py-[2px] rounded-full text-[0.58rem] font-bold tracking-[0.08em] uppercase">
+                  <Globe size={7} /> dev.to
+                </span>
+              )}
+            </div>
+
+            <h4 className="font-medium tracking-[-0.02em] text-[0.92rem] leading-[1.45] text-secondary-ink group-hover:text-violet transition-colors line-clamp-2">
+              {article.title}
+            </h4>
+
+            {cleanDesc && (
+              <p className="text-reassure text-[0.80rem] leading-[1.6] line-clamp-2 flex-1">
+                {cleanDesc}
+                {cleanDesc.length >= 130 ? "…" : ""}
+              </p>
+            )}
+
+            {visibleTags.length > 0 && (
+              <div className="flex items-center gap-1 flex-wrap">
+                <Tag size={9} className="text-violet/30" />
+                {visibleTags.map((t) => (
+                  <span
+                    key={t}
+                    className="text-[0.60rem] text-violet/50 bg-violet/[0.05] border border-rule px-[6px] py-[1px] rounded-full">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between pt-2 border-t border-rule mt-auto">
+              <div className="flex items-center gap-3 text-nav text-[0.70rem]">
+                {article.readTime && (
+                  <span className="flex items-center gap-1">
+                    <Clock size={10} />
+                    {article.readTime} min
+                  </span>
+                )}
+                {typeof article.reactions === "number" && (
+                  <span className="flex items-center gap-1">
+                    <Heart size={10} />
+                    {article.reactions}
+                  </span>
+                )}
+                {formattedDate && (
+                  <span className="hidden sm:inline">{formattedDate}</span>
+                )}
+              </div>
+              <span className="flex items-center gap-1 text-[var(--c-info)]/50 group-hover:text-[var(--c-info)] transition-colors text-[0.70rem]">
+                Read <ExternalLink size={10} />
+              </span>
+            </div>
+          </div>
+        </article>
+      </a>
+    </BlogFadeIn>
+  );
+}

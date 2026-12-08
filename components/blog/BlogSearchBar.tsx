@@ -1,0 +1,39 @@
+// @/components/blog/BlogSearchBar.tsx
+// Pure presentational component — only receives props, no state of its own
+
+import { Search } from "lucide-react";
+
+interface BlogSearchBarProps {
+  value: string;
+  onChange: (value: string) => void;
+  onClear: () => void;
+}
+
+export function BlogSearchBar({ value, onChange, onClear }: BlogSearchBarProps) {
+  return (
+    <div className="max-w-[1180px] mx-auto px-6 pt-2 pb-6">
+      <div
+        className="relative max-w-[520px] animate-[fadeInUp_0.65s_0.15s_ease-out_both]"
+        style={{ animationFillMode: "both" }}>
+        <Search
+          size={16}
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-reassure pointer-events-none"
+        />
+        <input
+          type="text"
+          placeholder="Search articles, tips, or topics..."
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full bg-soft border border-rule rounded-[10px] pl-10 pr-10 py-[11px] text-[0.9rem] text-ink placeholder-reassure focus:outline-none focus:border-violet/50 transition-colors"
+        />
+        {value && (
+          <button
+            onClick={onClear}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-reassure hover:text-violet transition-colors text-[0.75rem] cursor-pointer">
+            ✕
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

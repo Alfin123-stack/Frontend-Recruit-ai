@@ -1,0 +1,162 @@
+/* app/globals.css — monday.com-style design system (light only) */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  /* Brand + accent (design system) */
+  --color-violet: var(--c-pri); --color-quote-pink: var(--c-acc); --color-proof-pink: var(--c-blush);
+  --color-lilac: var(--c-mint); --color-selected: var(--c-mint); --color-sand: var(--c-sand);
+  --color-ink: var(--c-ink); --color-secondary-ink: var(--c-ink2); --color-nav: var(--c-muted); --color-reassure: var(--c-muted2);
+  --color-edge: var(--c-edge); --color-rule: var(--c-rule); --color-soft: var(--c-soft); --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface); --color-deep: var(--c-deep); --color-ondeep: var(--c-ondeep); --color-onpri: var(--c-onpri);
+  --color-yellow: #ffb900; --color-feature-blue: #0073ea; --color-teal: #2F8FA8;
+  --color-skel: var(--c-skel); --color-skel-hi: var(--c-skel-hi); --color-scrim: var(--c-scrim); --color-surface-2: var(--c-surface2); --color-info: var(--c-info); --color-info-bg: var(--c-info-bg); --color-ok: var(--c-ok); --color-ok-bg: var(--c-ok-bg); --color-warn: var(--c-warn); --color-warn-bg: var(--c-warn-bg); --color-bad: var(--c-bad); --color-bad-bg: var(--c-bad-bg);
+  --color-field-edge: var(--c-rule); --color-form-edge: var(--c-rule);
+  --font-sans: var(--font-body), "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  /* shadcn bridge → design system */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Radius: chip 32 / card 24 / media 8 / input 6 / action 160 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 160px;
+  --shadow-floating: 0px 20px 40px 0px rgba(0,0,0,0.1);
+  --shadow-quote-form: 0px 5px 16px 0px rgba(0,0,0,0.06);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --c-pri: #0E5C52; --c-onpri: #ffffff; --c-acc: #F2A33A; --c-blush: #F7D5CB; --c-mint: #CFE9DD; --c-sand: #F6E2B8;
+  --c-ink: #14201E; --c-ink2: #2B3A37; --c-muted: #5C6B67; --c-muted2: #66736F; --c-edge: #C9C1AE; --c-rule: #DDD6C6;
+  --c-amber: #8A5200; --c-skel: #E9E3D3; --c-skel-hi: #F6F2E8; --c-scrim: rgba(251,248,241,0.78); --c-surface2: #F7F3EA; --c-info: #1F5F8B; --c-info-bg: #DCEBF5; --c-ok: #0B6B4F; --c-ok-bg: #D5EEE2; --c-warn: #8A5200; --c-warn-bg: #FBE9C6; --c-bad: #B23A24; --c-bad-bg: #F9DAD3; --c-soft: #F1ECE0; --c-canvas: #FBF8F1; --c-surface: #FFFFFF; --c-deep: #10211F; --c-ondeep: #EDF2EF;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-pri: #5FD0B8; --c-onpri: #0C1614; --c-acc: #F5B85A; --c-blush: #3b2622; --c-mint: #17342d; --c-sand: #3a3220;
+  --c-ink: #EDF2EF; --c-ink2: #CFDAD6; --c-muted: #9FB1AB; --c-muted2: #8A9C96; --c-edge: #34493f; --c-rule: #2A3D39;
+  --c-amber: #F5B85A; --c-skel: #223632; --c-skel-hi: #2D4540; --c-scrim: rgba(5,11,10,0.72); --c-surface2: #182a26; --c-info: #8CC6EA; --c-info-bg: #16303f; --c-ok: #6FE0B2; --c-ok-bg: #123a2c; --c-warn: #F5B85A; --c-warn-bg: #3a2f14; --c-bad: #FF9E8A; --c-bad-bg: #3b2019; --c-soft: #1A2B28; --c-canvas: #0C1614; --c-surface: #13221F; --c-deep: #050b0a; --c-ondeep: #EDF2EF;
+}
+:root, [data-theme="dark"] {
+  --background: var(--c-canvas); --foreground: var(--c-ink); --card: var(--c-surface); --card-foreground: var(--c-ink);
+  --popover: var(--c-surface); --popover-foreground: var(--c-ink); --primary: var(--c-pri); --primary-foreground: var(--c-onpri);
+  --secondary: var(--c-soft); --secondary-foreground: var(--c-ink2); --muted: var(--c-soft); --muted-foreground: var(--c-muted);
+  --accent: var(--c-soft); --accent-foreground: var(--c-ink2); --destructive: #df2f4a; --border: var(--c-rule); --input: var(--c-rule); --ring: var(--c-pri);
+  --chart-1: var(--c-pri); --chart-2: #2F8FA8; --chart-3: var(--c-acc); --chart-4: #E8644A; --chart-5: #8A6FD1;
+  --sidebar: var(--c-surface); --sidebar-foreground: var(--c-ink2); --sidebar-primary: var(--c-pri); --sidebar-primary-foreground: var(--c-onpri);
+  --sidebar-accent: var(--c-mint); --sidebar-accent-foreground: var(--c-pri); --sidebar-border: var(--c-rule); --sidebar-ring: var(--c-pri);
+}
+
+html { scroll-behavior: smooth; }
+@keyframes swap { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sweep { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.cta-sweep { background: linear-gradient(100deg, #6161ff 38%, #fe81e4 48%, #ffb066 52%, #6161ff 62%) 100% 0 / 300% 100%; animation: sweep 6s ease-in-out 2s infinite; }
+@media (prefers-reduced-motion: reduce) { .cta-sweep { animation: none; background: #6161ff; } [class*="animate-["] { animation: none !important; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 20s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; font-family: var(--font-body), system-ui, sans-serif; line-height: 1.5; }
+  h1,h2,h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500; }
+  a:focus-visible,button:focus-visible,summary:focus-visible { outline: 2px solid var(--c-pri); outline-offset: 2px; border-radius: 4px; }
+}
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease, box-shadow .45s ease !important; }
+
+/* Skeleton bersama: satu keyframes global, warna dari token (terbaca di terang dan gelap). */
+:root, [data-theme="dark"] { --skel-bg: linear-gradient(90deg, var(--c-skel) 25%, var(--c-skel-hi) 50%, var(--c-skel) 75%) 0 0 / 200% 100%; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes skeletonShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes sk-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.skel { background: var(--skel-bg); animation: shimmer 1.5s linear infinite; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .skel, [class*="animate-pulse"] { animation: none !important; } }
+
+/* Jaring pengaman: teks putih di atas warna utama memakai warna kontras tema (di dark, warna utama = mint). */
+[data-theme="dark"] .bg-violet.text-white,
+[data-theme="dark"] .bg-violet .text-white { color: var(--c-onpri); }
+
+/* ── Responsif: jaring pengaman global ───────────────────────────────────── */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+img, video, svg, canvas { max-width: 100%; }
+/* iOS Safari zooms the page when an input font size is below 16px */
+@media (max-width: 767px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+}
+/* Touch devices: tap targets >= 44px (WCAG 2.5.8 requires 24px; 44px is the recommended size) */
+@media (pointer: coarse) {
+  button, [role="button"], [role="tab"], [role="menuitem"], select, summary,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) { min-height: 44px; }
+  button, [role="button"] { min-width: 44px; }
+  /* Unlayered CSS beats Tailwind utilities, so skip links that are toggled with hidden/*:hidden classes */
+  nav a:not([class*="hidden"]), aside a:not([class*="hidden"]), [role="navigation"] a:not([class*="hidden"]) { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 767px) { .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); } }
+
+/* Modals become bottom sheets on small screens (overlay marked with data-sheet) */
+@media (max-width: 639px) {
+  [data-sheet] { align-items: flex-end !important; padding: 0 !important; }
+  [data-sheet] > :last-child {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 92dvh !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Charts: let flex/grid parents shrink them instead of overflowing */
+.recharts-responsive-container { min-width: 0; max-width: 100%; }
+
+/* Safety net for inline multi-column grids: collapse to one column on small screens
+   and let grid children shrink (prevents horizontal overflow). Auto-fill/auto-fit/repeat grids are untouched. */
+[style*="grid-template-columns"] > * { min-width: 0; }
+@media (max-width: 1023px) {
+  [style*="grid-template-columns"][style*="px"]:not([style*="repeat"]) { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 767px) {
+  [style*="grid-template-columns"][style*="fr"]:not([style*="px"]):not([style*="repeat"]) { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Hide the chatbot launcher while a modal/bottom sheet is open so it never covers modal actions */
+body:has([data-sheet], [role="dialog"]) [data-chatbot-fab] { display: none !important; }

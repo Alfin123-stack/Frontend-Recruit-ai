@@ -1,0 +1,15 @@
+import { MapPin } from "lucide-react";
+
+type CompanyLocationProps = {
+  location?: string | null;
+};
+
+export default function CompanyLocation({ location }: CompanyLocationProps) {
+  if (!location) return null;
+
+  return (
+    <div className="flex items-center gap-[4px] text-nav text-[0.72rem]">
+      <MapPin size={11} /> {location}
+    </div>
+  );
+}

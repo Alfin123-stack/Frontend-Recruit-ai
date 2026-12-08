@@ -1,0 +1,244 @@
+"use client";
+
+import { AnimatePresence, m as motion } from "framer-motion";
+import {
+  AlertCircle,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  Upload,
+  X,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { Job } from "@/types/jobs";
+import { useJobApply } from "@/hooks/main/useJobApply";
+
+export function JobApplyModal({
+  job,
+  token,
+  userId,
+  onClose,
+  onSuccess,
+}: {
+  job: Job;
+  token: string;
+  userId: string;
+  onClose: () => void;
+  onSuccess: () => void;
+}) {
+  const {
+    file,
+    step,
+    errorMsg,
+    dragging,
+    consent,
+    setConsent,
+    inputRef,
+    handleDragOver,
+    handleDragLeave,
+    handleDrop,
+    handleRemoveFile,
+    handleInputChange,
+    handleSubmit,
+  } = useJobApply({ job, token, userId, onSuccess });
+
+  return (
+    <div data-sheet className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/70 backdrop-blur-sm p-4">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        className="bg-soft border border-rule rounded-[24px] w-full max-w-[480px]">
+        {/* Header */}
+        <div className="flex items-center justify-between px-7 pt-6 pb-5 border-b border-rule">
+          <div>
+            <h2 className="font-medium tracking-[-0.02em] text-[1.1rem]">
+              Apply for Job
+            </h2>
+            <p className="text-nav text-[0.78rem] mt-[3px]">
+              {job.title} · {job.companies?.name}
+            </p>
+          </div>
+          <button
+            title="Close"
+            onClick={onClose}
+            className="w-8 h-8 rounded-[8px] bg-soft border border-rule flex items-center justify-center text-nav hover:text-ink cursor-pointer transition-colors">
+            <X size={14} />
+          </button>
+        </div>
+
+        <div className="px-7 py-6">
+          <AnimatePresence mode="wait">
+            {/* Upload / Error */}
+            {(step === "upload" || step === "error") && (
+              <motion.div
+                key="upload"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}>
+                <p className="text-nav text-[0.82rem] mb-4 leading-relaxed">
+                  Upload your CV (PDF). AI will analyze how well your CV matches
+                  this position before the application is submitted.
+                </p>
+
+                {/* Drop zone */}
+                <div
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                  onClick={() => inputRef.current?.click()}
+                  className={`border-2 border-dashed rounded-[12px] p-7 text-center cursor-pointer transition-all duration-200 mb-4
+                    ${
+                      file
+                        ? "border-violet/40 bg-violet/[0.04]"
+                        : dragging
+                          ? "border-violet/60 bg-violet/[0.06]"
+                          : "border-rule hover:border-violet/30 hover:bg-violet/[0.02]"
+                    }`}>
+                  <input
+                    title="File input"
+                    ref={inputRef}
+                    type="file"
+                    accept=".pdf"
+                    className="hidden"
+                    onChange={handleInputChange}
+                  />
+
+                  {file ? (
+                    <div className="flex items-center justify-center gap-3">
+                      <div className="w-10 h-10 rounded-[9px] bg-violet/10 border border-rule flex items-center justify-center text-violet">
+                        <FileText size={18} />
+                      </div>
+                      <div className="text-left">
+                        <div className="text-[0.85rem] font-semibold text-violet">
+                          {file.name}
+                        </div>
+                        <div className="text-[0.72rem] text-nav">
+                          {(file.size / 1024 / 1024).toFixed(2)} MB
+                        </div>
+                      </div>
+                      <button
+                        title="Remove file"
+                        onClick={handleRemoveFile}
+                        className="ml-auto text-nav hover:text-[var(--c-bad)] transition-colors">
+                        <X size={14} />
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="w-10 h-10 rounded-[10px] bg-violet/10 border border-rule flex items-center justify-center text-violet mx-auto mb-3">
+                        <Upload size={18} />
+                      </div>
+                      <div className="text-[0.85rem] font-semibold mb-1">
+                        Upload your CV
+                      </div>
+                      <div className="text-nav text-[0.75rem]">
+                        Drag & drop or click · PDF · Max 5MB
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <label className="flex items-start gap-2.5 mb-4 cursor-pointer text-[0.76rem] text-nav leading-relaxed">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-[3px] accent-violet"
+                  />
+                  <span>
+                    I agree that my CV is processed by AI to produce a{" "}
+                    <strong className="text-ink">suggestion</strong> score for the recruiter, and that hiring
+                    decisions are made by people. I can request a human review and delete my data at any time.{" "}
+                    <Link href="/privacy" target="_blank" className="text-violet underline">
+                      Privacy Policy
+                    </Link>
+                  </span>
+                </label>
+
+                {errorMsg && (
+                  <div className="flex items-center gap-2 text-[var(--c-bad)] text-[0.8rem] bg-[#df2f4a]/10 border border-[#df2f4a]/20 rounded-[8px] px-3 py-2 mb-4">
+                    <AlertCircle size={13} /> {errorMsg}
+                  </div>
+                )}
+
+                <div className="flex gap-3">
+                  <Button
+                    onClick={onClose}
+                    variant="outline"
+                    className="flex-1 border-rule text-nav hover:border-violet/35 hover:text-ink bg-transparent rounded-[10px]">
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleSubmit}
+                    disabled={!file || !consent}
+                    className="flex-1 bg-violet hover:bg-violet text-onpri font-bold rounded-full">
+                    Submit Application →
+                  </Button>
+                </div>
+              </motion.div>
+            )}
+
+            {/* Analyzing */}
+            {step === "analyzing" && (
+              <motion.div
+                key="analyzing"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="text-center py-6">
+                <div className="w-16 h-16 rounded-full bg-violet/10 border border-rule flex items-center justify-center mx-auto mb-4">
+                  <Loader2
+                    size={28}
+                    className="text-violet animate-spin"
+                  />
+                </div>
+                <div className="font-medium tracking-[-0.02em] text-[1rem] mb-2">
+                  Analyzing CV...
+                </div>
+                <p className="text-nav text-[0.82rem] leading-relaxed">
+                  AI is evaluating how well your CV matches the {job.title}{" "}
+                  position. Please wait a moment.
+                </p>
+              </motion.div>
+            )}
+
+            {/* Done */}
+            {step === "done" && (
+              <motion.div
+                key="done"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="text-center py-6">
+                <div className="w-16 h-16 rounded-full bg-violet/10 border border-rule flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 size={28} className="text-violet" />
+                </div>
+                <div className="font-medium tracking-[-0.02em] text-[1rem] mb-2">
+                  Application Submitted! 🎉
+                </div>
+                <p className="text-nav text-[0.82rem] leading-relaxed mb-6">
+                  Your CV has been analyzed by AI and your application has been
+                  sent to {job.companies?.name}. Track the status in your
+                  dashboard.
+                </p>
+                <div className="flex gap-3">
+                  <Button
+                    onClick={onClose}
+                    variant="outline"
+                    className="flex-1 border-rule text-nav hover:border-violet/35 hover:text-ink bg-transparent rounded-[10px]">
+                    Close
+                  </Button>
+                  <Link
+                    href="/dashboard/candidate/applications"
+                    className="flex-1 flex items-center justify-center bg-violet hover:bg-violet text-onpri font-bold rounded-full py-[10px] text-[0.88rem] no-underline transition-all">
+                    View Applications →
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
